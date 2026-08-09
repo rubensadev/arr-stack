@@ -240,7 +240,7 @@ run_official_install_script() {
 # adding apps later), otherwise the last-installed app wins and typing
 # "update" no longer works for the whole stack.
 # ------------------------------------------------------------------------------
-ARR_STACK_URL="https://gitea.example.invalid/private-user/Combined-Arr-stack/raw/branch/main/arr.stack.sh"
+ARR_STACK_URL="https://raw.githubusercontent.com/arrbuilder/arr-stack/main/arr-stack.sh"
 
 install_update_alias() {
   msg_info "Setting up update command"
