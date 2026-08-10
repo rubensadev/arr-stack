@@ -128,6 +128,10 @@ declare -A APP_MIN_RAM=(
 
 # msg_info/msg_ok/msg_error/color/etc. come from core.func.
 source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/core.func)
+if ! declare -f msg_info >/dev/null 2>&1; then
+  echo "ERROR: could not load misc/core.func from community-scripts (network down or upstream changed)." >&2
+  exit 1
+fi
 color 2>/dev/null || true
 formatting 2>/dev/null || true
 icons 2>/dev/null || true
