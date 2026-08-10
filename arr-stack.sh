@@ -210,6 +210,7 @@ run_official_install_script() {
   export CACHER=""
   export CACHER_IP=""
   export CONTAINER_INSTALLING=true
+  export app="$nsapp"
 
   local install_script
   install_script="$(curl -fsSL "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/install/${nsapp}-install.sh")"
@@ -229,6 +230,8 @@ run_official_install_script() {
 
   msg_ok "${nsapp} installed"
   echo -e "\033[1;42m################  Done: ${APP_LABELS[$nsapp]:-$nsapp}  ################\033[0m\n"
+
+  install_update_alias
 }
 
 # ------------------------------------------------------------------------------
