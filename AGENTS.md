@@ -24,7 +24,7 @@ The product is effectively `arr-stack.sh` + `README.md`. `docs/`, `lib/`, `tests
 
 - `set -Eeo pipefail` at the top is intentional. **Do not add `-u`** (nounset): fetched Community Scripts code references unset vars (e.g. `$SSH_CLIENT`), which crashes under `-u`. This is documented in the script header — preserve that reasoning.
 - Do not change the shebang or the `set` flags.
-- Line endings: keep the repo consistent. The current `arr-stack.sh` has CRLF endings, which trigger ShellCheck `SC1017`. If they're ever converted to LF, do it as an **isolated whitespace-only change**, never mixed with functional edits.
+- Line endings: shell scripts must use LF. `.gitattributes` (`*.sh text eol=lf`) enforces this, so don't introduce CRLF. `arr-stack.sh` previously had CRLF endings, which triggered ShellCheck `SC1017` and prevented direct execution; fixed in commit `2093bb9` as an isolated whitespace-only change.
 
 ## Community Scripts dependency handling
 
@@ -46,7 +46,7 @@ The product is effectively `arr-stack.sh` + `README.md`. `docs/`, `lib/`, `tests
 - Known ShellCheck findings that are currently accepted — don't churn on them:
   - `SC1090` — `source <(curl ...)` is intentionally dynamic.
   - `SC2188` / `SC2215` / `SC2288` — false positives around `whiptail` line continuations and `3>&1 1>&2 2>&3`.
-  - `SC1017` — pre-existing CRLF; addressed only as a separate whitespace change (see above).
+  - `SC2016` (line 247) — benign false positive caused by the intentional use of a `printf` format string containing `\n`; `printf` interprets the escape in its format argument regardless of quoting. Treat as accepted unless the surrounding code is functionally changed.
 - Full runtime testing requires a real Proxmox host; it is not available in CI or unit tests. For metadata changes, verify by inspection: every key in `APP_LABELS` must exist in `ALL_KNOWN_APPS`/`APP_ORDER`, and `APP_PORTS_DEFAULT` must cover all apps that have a web UI.
 - If CI is ever added: `shellcheck` + `bash -n` only.
 
