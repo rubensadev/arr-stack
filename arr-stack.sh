@@ -420,13 +420,6 @@ if [[ "$MODE" == "container" ]]; then
     [[ "$custom_port" != "$default_port" ]] && apply_custom_port "$app" "$custom_port"
   done
 
-  # Restore the "update" command if new apps were installed (each
-  # install/<app>-install.sh also overwrites /usr/bin/update itself, see
-  # install_update_alias above).
-  if [[ ${#TO_INSTALL[@]} -gt 0 ]]; then
-    install_update_alias
-  fi
-
   # Update existing apps via the official update_script() (PHS_SILENT)
   for app in "${TO_UPDATE[@]}"; do
     echo "--- Updating: ${app} ---"
@@ -614,12 +607,6 @@ for app in "${!APP_CUSTOM_PORTS[@]}"; do
     apply_custom_port "$app" "$custom_port"
   fi
 done
-
-# ------------------------------------------------------------------------------
-# STEP 4c: (re)set the "update" command - must happen after all installs,
-#          see install_update_alias above.
-# ------------------------------------------------------------------------------
-install_update_alias
 
 # ------------------------------------------------------------------------------
 # Done - fetch IP and show a summary of only what was installed
