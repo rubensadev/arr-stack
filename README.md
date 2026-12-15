@@ -21,7 +21,7 @@ arr-stack creates a single Proxmox LXC container and installs a self-chosen sele
 Run on the Proxmox host. This creates a new LXC container and installs your selected apps into it:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/arrbuilder/arr-stack/main/arr-stack.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/rubensadev/arr-stack/master/arr-stack.sh)"
 ```
 
 What happens next:
@@ -35,7 +35,7 @@ What happens next:
 You can override the suggested resources beforehand:
 
 ```bash
-var_cpu=6 var_ram=6144 var_disk=25 bash -c "$(curl -fsSL https://raw.githubusercontent.com/arrbuilder/arr-stack/main/arr-stack.sh)"
+var_cpu=6 var_ram=6144 var_disk=25 bash -c "$(curl -fsSL https://raw.githubusercontent.com/rubensadev/arr-stack/master/arr-stack.sh)"
 ```
 
 ---
@@ -79,6 +79,9 @@ Note: if no arr-stack apps are detected, container mode aborts — it is meant f
 | Dispatcharr  | 9191           | IPTV/EPG manager                          |
 | MediaManager | 8000           | Alternative media manager                 |
 | UmlautAdaptarr | 5005         | Adapter/helper service                    |
+| qbittorrent  | 9003           | Download torrent files easily             |
+| Autobrr      | 7474           | Automate the process of downloading torren|
+| Qui          | 7476           | Managing multiple qBittorrent instances   |
 
 Apps without an official install script upstream (e.g. Huntarr) are intentionally not supported.
 
@@ -90,9 +93,9 @@ CPU, RAM, and disk are suggested based on the number of selected apps:
 
 | Apps selected | vCPU | RAM     | Disk  |
 | ------------- | ---- | ------- | ----- |
-| 1–2           | 1    | 2048 MB | 8 GB  |
-| 3–4           | 2    | 3072 MB | 12 GB |
-| 5–8           | 3    | 4096 MB | 16 GB |
+| 1–2           | 2    | 2048 MB | 4 GB  |
+| 3–4           | 2    | 3072 MB | 6 GB |
+| 5–8           | 3    | 4096 MB | 8 GB |
 | 9+            | 4    | 5120 MB | 16 GB |
 
 **Seerr minimum:** Seerr builds itself from source and refuses to build in containers below 4 vCPU / 4096 MB RAM. Selecting Seerr raises the suggested resources to at least these values.
@@ -121,9 +124,12 @@ If upstream code is broken, the fix belongs in the upstream project, not here.
 ## Acknowledgements
 
 Built on the excellent [Community Scripts project for Proxmox VE](https://github.com/community-scripts/ProxmoxVE).
+[Original script owner](https://github.com/arrbuilder/arr-stack)
 
 ---
 
 ## License
 
 MIT — free to use, modify, and redistribute for personal and commercial purposes. See [LICENSE](LICENSE).
+
+
